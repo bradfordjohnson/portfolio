@@ -1,6 +1,6 @@
 profile:
   default: prod
-  # quarto preview --profile ...
+  # quarto preview --profile feat
 
 project:
   type: website

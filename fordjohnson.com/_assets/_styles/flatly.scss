@@ -41,6 +41,13 @@ $danger:        $red !default;
 $light:         $white !default;
 $dark:          $gray-700 !default;
 
+$body-bg:               $white !default;
+$body-color:            #1e242b !default;
+$headings-color:        #1a202c !default;
+$body-secondary-color:  #657180 !default;
+$text-muted:            #657180 !default;
+$border-color:          #e5e9ed !default;
+
 $min-contrast-ratio:   2.05 !default;
 
 // Links
@@ -133,6 +140,18 @@ $btn-close-hover-opacity:    1 !default;
 $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" !default;
 @if $web-font-path {
   @import url($web-font-path);
+}
+
+:root {
+  --bs-border-color: #e5e9ed;
+  --fj-bio-color: #2d3748;
+  --fj-icon-color: #1e242b;
+  --fj-icon-hover-color: #{$link-color};
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 // Navbar
