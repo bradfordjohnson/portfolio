@@ -43,7 +43,8 @@ $min-contrast-ratio:   2.05 !default;
 
 // Links
 
-$link-color:                $indigo !default;
+// $link-color:                #003366 !default;
+$link-color:                #5478AF !default;
 
 // Fonts
 
@@ -154,6 +155,11 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0
   .nav-item.open .nav-link:hover {
     color: $primary;
   }
+}
+
+.breadcrumb li:last-of-type a,
+.quarto-title-breadcrumbs .breadcrumb li:last-of-type a {
+  color: $link-color;
 }
 
 .pagination {
