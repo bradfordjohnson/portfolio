@@ -3,6 +3,10 @@
 
 $theme: "darkly" !default;
 
+// Brand
+// The single fill colour in logo.svg
+$brand-navy: #003366 !default;
+
 //
 // Color system
 //
@@ -40,7 +44,10 @@ $body-color:                $white !default;
     @return mix($body-bg, $body-color, $weight);
 }
 
-$primary:       #003366 !default;
+// Pure logo navy is only 1.26:1 against the page background, so buttons, outlines,
+// focus rings and .text-primary all but vanish. This is a lifted tint of the same hue (~3:1).
+// To go back to pure navy: $primary: $brand-navy !default;
+$primary:       #2a6db0 !default;
 $secondary:     body-mix(85%) !default;
 $success:       $green !default;
 $info:          $cyan !default;
@@ -56,7 +63,7 @@ $min-contrast-ratio:   1.9 !default;
 
 // Links
 
-$link-color:  #3A86C8 !default;            //mix(#fff, #003366, 55%) !default;
+$link-color:  #4a93d6 !default;            // logo hue, lightened for dark backgrounds (4.9:1 on $gray-900)
 
 // Fonts
 
@@ -236,6 +243,9 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0
   }
 }
 
+// .breadcrumb a {
+//   color: $body-color;
+// }
 .breadcrumb li:last-of-type a,
 .quarto-title-breadcrumbs .breadcrumb li:last-of-type a {
   color: $link-color;
