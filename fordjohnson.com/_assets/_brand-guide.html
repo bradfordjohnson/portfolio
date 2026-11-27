@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#212529;--muted:#5f7083;--line:#e1e7ed;--card:#f6f8fa;--link:#0b5cad;--navy:#003366;
+:root{--bg:#fff;--fg:#1e242b;--muted:#657180;--line:#e5e9ed;--card:#f6f8fa;--link:#0b5cad;--navy:#003366;
  box-sizing:border-box;color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
  font-family:Lato,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#222;--fg:#fff;--muted:#adb5bd;--line:#444;--card:#2b2b2b;--link:#4a93d6}}
-:root[data-theme="dark"]{--bg:#222;--fg:#fff;--muted:#adb5bd;--line:#444;--card:#2b2b2b;--link:#4a93d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161a;--fg:#f0f4f8;--muted:#94a3b8;--line:#2d3748;--card:#1a2026;--link:#4a93d6}}
+:root[data-theme="dark"]{--bg:#12161a;--fg:#f0f4f8;--muted:#94a3b8;--line:#2d3748;--card:#1a2026;--link:#4a93d6}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6}
@@ -80,8 +80,8 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 <div class="grid g4">
 <div class="tile"><div class="stage" style="background:#fff;color:#003366"><svg class="lg" viewBox="0 0 475 472"><use href="#logo"/></svg></div><p><b>Navy on light</b>logo.svg. Page, sidebar, footer.</p></div>
 <div class="tile"><div class="stage" style="background:#003366;color:#fff"><svg class="lg" viewBox="0 0 475 472"><use href="#logo"/></svg></div><p><b>White on navy</b>logo-white.svg. Navbar, both themes.</p></div>
-<div class="tile"><div class="stage" style="background:#222;color:#fff"><svg class="lg" viewBox="0 0 475 472"><use href="#logo"/></svg></div><p><b>White on dark</b>logo-white.svg. Darkly page background.</p></div>
-<div class="tile no"><div class="stage" style="background:#222;color:#003366"><svg class="lg" viewBox="0 0 475 472"><use href="#logo"/></svg></div><p><b>Avoid</b>Navy on dark is 1.26:1. It disappears.</p></div>
+<div class="tile"><div class="stage" style="background:#12161a;color:#fff"><svg class="lg" viewBox="0 0 475 472"><use href="#logo"/></svg></div><p><b>White on dark</b>logo-white.svg. Darkly page background.</p></div>
+<div class="tile no"><div class="stage" style="background:#12161a;color:#003366"><svg class="lg" viewBox="0 0 475 472"><use href="#logo"/></svg></div><p><b>Avoid</b>Navy on dark is 1.4:1. It disappears.</p></div>
 </div>
 </section>
 
@@ -94,11 +94,11 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 <div class="tile"><div class="sw" style="background:#2a6db0;color:#fff">#2a6db0</div><p><b>Primary, dark</b>Darkly buttons and pills. 5.4:1 with white text.</p></div>
 <div class="tile"><div class="sw" style="background:#4a93d6;color:#10202f">#4a93d6</div><p><b>Link, dark</b>Darkly links. 4.9:1 on the page.</p></div>
 <div class="tile"><div class="sw" style="background:#18bc9c;color:#06251f">#18bc9c</div><p><b>Accent green</b>Navbar hover, success. 5.2:1 on navy.</p></div>
-<div class="tile"><div class="sw" style="background:#222;color:#fff">#222222</div><p><b>Page, dark</b>Darkly background.</p></div>
+<div class="tile"><div class="sw" style="background:#12161a;color:#fff">#12161a</div><p><b>Page, dark</b>Darkly slate background.</p></div>
 </div>
 <div class="chips">
-<div style="background:#e9eef3;color:#212529">#e9eef3<br><small>gray 200</small></div>
-<div style="background:#b3bfcb;color:#212529">#b3bfcb<br><small>gray 500</small></div>
+<div style="background:#e9eef3;color:#1e242b">#e9eef3<br><small>gray 200</small></div>
+<div style="background:#b3bfcb;color:#1e242b">#b3bfcb<br><small>gray 500</small></div>
 <div style="background:#8795a5;color:#10202f">#8795a5<br><small>gray 600</small></div>
 <div style="background:#5f7083;color:#fff">#5f7083<br><small>gray 700</small></div>
 </div>
@@ -108,14 +108,14 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 <h2>Themes in use</h2>
 <p class="lead">How the tokens land on a navbar, a link, buttons and an alert.</p>
 <div class="grid g2">
-<div class="panel" style="background:#fff;color:#212529">
+<div class="panel" style="background:#fff;color:#1e242b;border-color:#e5e9ed">
 <div class="nav" style="background:#003366"><svg class="lg" viewBox="0 0 475 472" style="color:#fff"><use href="#logo"/></svg><span>Home</span><span style="color:#18bc9c">Docs</span><span>About</span></div>
-<div class="body"><h3 style="color:#003366">Flatly</h3><p>Body text with a <a href="#" style="color:#0b5cad">link in the brand blue</a>.</p>
+<div class="body"><h3 style="color:#1a202c">Flatly</h3><p>Body text with a <a href="#" style="color:#0b5cad">link in the brand blue</a>.</p>
 <span class="btn" style="background:#003366;color:#fff">Primary</span><span class="btn" style="border-color:#003366;color:#003366">Outline</span>
 <div class="alert" style="background:#18bc9c">Success alert on the accent green.</div></div></div>
-<div class="panel" style="background:#222;color:#fff;border-color:#444">
+<div class="panel" style="background:#12161a;color:#f0f4f8;border-color:#2d3748">
 <div class="nav" style="background:#2a6db0"><svg class="lg" viewBox="0 0 475 472" style="color:#fff"><use href="#logo"/></svg><span>Home</span><span>Docs</span><span>About</span></div>
-<div class="body"><h3>Darkly</h3><p>Body text with a <a href="#" style="color:#4a93d6">link in the lifted blue</a>.</p>
+<div class="body"><h3 style="color:#fff">Darkly</h3><p>Body text with a <a href="#" style="color:#4a93d6">link in the lifted blue</a>.</p>
 <span class="btn" style="background:#2a6db0;color:#fff">Primary</span><span class="btn" style="border-color:#2a6db0;color:#2a6db0">Outline</span>
 <div class="alert" style="background:#00bc8c">Success alert on the accent green.</div></div></div>
 </div>
@@ -138,6 +138,9 @@ $brand-navy: #003366;
 $blue:       $brand-navy;      // primary
 $link-color: #0b5cad;
 $success:    #18bc9c;
+$body-color: #1e242b;  $headings-color: #1a202c;
+$body-secondary-color: #657180;
+--bs-border-color:     #e5e9ed;
 $gray-200: #e9eef3;  $gray-500: #b3bfcb;
 $gray-600: #8795a5;  $gray-700: #5f7083;
 
@@ -145,7 +148,9 @@ $gray-600: #8795a5;  $gray-700: #5f7083;
 $brand-navy: #003366;
 $primary:    #2a6db0;          // lifted tint of the navy
 $link-color: #4a93d6;
-$body-bg:    #222;</pre>
+$body-bg:    #12161a;  $body-color: #f0f4f8;
+$body-secondary-color: #94a3b8;
+--bs-border-color:     #2d3748;</pre>
 </section>
 </main>
 <footer>Logo files: logo.svg for light surfaces, logo-white.svg for navy and dark surfaces.</footer>
