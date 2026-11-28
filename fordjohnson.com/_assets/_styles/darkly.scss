@@ -3,6 +3,10 @@
 
 $theme: "darkly" !default;
 
+// Brand
+// The single fill colour in logo.svg
+$brand-navy: #003366 !default;
+
 //
 // Color system
 //
@@ -16,7 +20,7 @@ $gray-500: #adb5bd !default;
 $gray-600: #888 !default;
 $gray-700: #444 !default;
 $gray-800: #303030 !default;
-$gray-900: #222 !default;
+$gray-900: #12161a !default;
 $black:    #000 !default;
 
 $blue:    #375a7f !default;
@@ -34,13 +38,19 @@ $cyan:    #3498db !default;
 $default: $gray-900;
 // Body
 
-$body-bg:                   $gray-900 !default;
-$body-color:                $white !default;
+$body-bg:                   #12161a !default;
+$body-color:                #f0f4f8 !default;
+$headings-color:            $white !default;
+$body-secondary-color:      #94a3b8 !default;
+$border-color:              #2d3748 !default;
 @function body-mix($weight) {
     @return mix($body-bg, $body-color, $weight);
 }
 
-$primary:       $blue !default;
+// Pure logo navy is only 1.26:1 against the page background, so buttons, outlines,
+// focus rings and .text-primary all but vanish. This is a lifted tint of the same hue (~3:1).
+// To go back to pure navy: $primary: $brand-navy !default;
+$primary:       #2a6db0 !default;
 $secondary:     body-mix(85%) !default;
 $success:       $green !default;
 $info:          $cyan !default;
@@ -56,7 +66,13 @@ $min-contrast-ratio:   1.9 !default;
 
 // Links
 
-$link-color:                $success !default;
+$link-color:  #4a93d6 !default;            // logo hue, lightened for dark backgrounds (4.9:1 on $gray-900)
+
+$body-bg-dark:              $body-bg !default;
+$body-color-dark:           $body-color !default;
+$body-secondary-color-dark: $body-secondary-color !default;
+$border-color-dark:         $border-color !default;
+$link-color-dark:           $link-color !default;
 
 // Fonts
 
@@ -65,7 +81,7 @@ $font-family-sans-serif:      Lato, -apple-system, BlinkMacSystemFont, "Segoe UI
 $h1-font-size:                3rem !default;
 $h2-font-size:                2.5rem !default;
 $h3-font-size:                2rem !default;
-$text-muted:                  body-mix(75%) !default;
+$text-muted:                  $body-secondary-color !default;
 
 // Tables
 
@@ -172,7 +188,7 @@ $list-group-action-active-bg:       $body-bg !default;
 
 $breadcrumb-padding-y:              .375rem !default;
 $breadcrumb-padding-x:              .75rem !default;
-$breadcrumb-bg:                     body-mix(85%) !default;
+$breadcrumb-bg:                   $body-bg !default;  //body-mix(85%) !default;
 $breadcrumb-border-radius:          .25rem !default;
 
 // Close
@@ -195,6 +211,18 @@ $pre-color:                         inherit !default;
 $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" !default;
 @if $web-font-path {
   @import url($web-font-path);
+}
+
+:root {
+  --bs-border-color: #2d3748;
+  --fj-bio-color: #cbd5e1;
+  --fj-icon-color: #cbd5e1;
+  --fj-icon-hover-color: #ffffff;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 // Typography
@@ -236,8 +264,12 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0
   }
 }
 
-.breadcrumb a {
-  color: $body-color;
+// .breadcrumb a {
+//   color: $body-color;
+// }
+.breadcrumb li:last-of-type a,
+.quarto-title-breadcrumbs .breadcrumb li:last-of-type a {
+  color: $link-color;
 }
 
 .pagination {
