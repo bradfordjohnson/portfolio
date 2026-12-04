@@ -39,16 +39,16 @@
   description: >
     Simulating Topgolf games each day using R
 
-# archive
-- title: ggraincloud
-  href: https://github.com/bradfordjohnson/ggraincloud
-  is_featured: false
-  description: >
-    Easy raincloud plots with R
-
 # TODO: build out new gallery
 - title: TidyTuesday
   href: projects/tidytuesday/index.qmd
   is_featured: false
   description: >
     Weekly data visualizations
+
+# archive
+- title: ggraincloud
+  href: https://github.com/bradfordjohnson/ggraincloud
+  is_featured: false
+  description: >
+    Easy raincloud plots with R
