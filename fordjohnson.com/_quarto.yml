@@ -24,6 +24,10 @@ website:
   llms-txt: true
   search: false
   favicon: "_assets/_images/logo.svg"
+  open-graph:
+    locale: en_US
+    site-name: "Ford Johnson"
+    image: "_assets/_images/logo.svg"
   
     # https://quarto.org/docs/websites/website-navigation.html#side-navigation
   sidebar:

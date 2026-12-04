@@ -16,6 +16,17 @@
   description: >
     Collecting, cleaning, modeling, and visualizing the data behind this site... including the interactions that bring you here.
 
+# TODO:
+#   - build out project page
+#   - finish project
+#   - polish listing
+- title: Viz Kit
+  href: https://viz-kit.fordjohnson.com/
+  is_featured: true
+  description: >
+    A growing library of D3 charts where the details are the point: clean typography,
+    smooth animation, hover tooltips, and one shared API across every chart.
+
 - title: Pretzel Index
   href: projects/pretzel-index/index.qmd
   is_featured: true
@@ -28,15 +39,16 @@
   description: >
     Simulating Topgolf games each day using R
 
-- title: ggraincloud
-  href: https://github.com/bradfordjohnson/ggraincloud
-  is_featured: true
-  description: >
-    Easy raincloud plots with R
-
 # TODO: build out new gallery
 - title: TidyTuesday
   href: projects/tidytuesday/index.qmd
   is_featured: false
   description: >
     Weekly data visualizations
+
+# archive
+- title: ggraincloud
+  href: https://github.com/bradfordjohnson/ggraincloud
+  is_featured: false
+  description: >
+    Easy raincloud plots with R
