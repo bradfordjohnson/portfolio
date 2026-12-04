@@ -47,12 +47,19 @@ website:
     - id: projects
       style: docked
       collapse-level: 2
+      title: Ford Johnson
       contents:
-        - section: "Projects"
+        - projects/index.qmd
+        - text: "---"
+        - section: "Selected Work"
           href: index.qmd#selected-work
           contents:
             # - projects/tidytuesday/index.qmd
             - projects/pretzel-index/index.qmd
+        - text: "---"
+        - section: "Archive"
+          contents:
+            - text: stopsign
 
 format:
   html:

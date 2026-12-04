@@ -36,6 +36,10 @@ My focus spans the data lifecycle-from capturing and organizing raw telemetry to
 ::: {#projects}
 :::
 
+::: {.archive-link}
+[View all projects →](projects/index.qmd)
+:::
+
 ::::: {.content-hidden unless-meta="flags.enable_digital_garden"}
 :::: {.digital-garden}
 ::: {.section-heading}
@@ -196,6 +200,25 @@ main#quarto-document-content {
 
 #listing-projects {
   padding-bottom: 0 !important;
+}
+
+.archive-link {
+  margin-top: 1rem;
+}
+
+.archive-link p {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.4vw, 1.02rem);
+}
+
+.archive-link a {
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  transition: color 0.15s ease-in-out;
+}
+
+.archive-link a:hover {
+  color: var(--bs-link-color);
 }
 </style>
 ```

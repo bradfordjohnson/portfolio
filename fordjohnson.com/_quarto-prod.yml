@@ -6,5 +6,6 @@
 project:
   render:
     - index.qmd
+    - projects/index.qmd
     - projects/pretzel-index/index.qmd
     - 404.qmd

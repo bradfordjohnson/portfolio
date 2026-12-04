@@ -1,25 +1,3 @@
-# TODO:
-#   - build out project page
-#   - finish project
-- title: Minecraft Analytics Pipeline
-  href: projects/minecraft/index.html # does not yet exist
-  is_featured: false
-  description: >
-    A local analytics pipeline for reconstructing daily snapshots, filling historical gaps, and tracking player statistics over time.
-
-# TODO:
-#   - build out project page
-#   - finish project
-- title: Web Telemetry & Analytics Engine
-  href: projects/web-telemetry-engine/index.qmd
-  is_featured: false
-  description: >
-    Collecting, cleaning, modeling, and visualizing the data behind this site... including the interactions that bring you here.
-
-# TODO:
-#   - build out project page
-#   - finish project
-#   - polish listing
 - title: Viz Kit
   href: https://viz-kit.fordjohnson.com/
   is_featured: true
@@ -42,13 +20,31 @@
 # TODO: build out new gallery
 - title: TidyTuesday
   href: projects/tidytuesday/index.qmd
-  is_featured: false
+  is_draft: true
   description: >
     Weekly data visualizations
+
+# TODO:
+#   - build out project page
+#   - finish project
+- title: Minecraft Analytics Pipeline
+  href: projects/minecraft/index.html # does not yet exist
+  is_draft: true
+  description: >
+    A local analytics pipeline for reconstructing daily snapshots, filling historical gaps, and tracking player statistics over time.
+
+# TODO:
+#   - build out project page
+#   - finish project
+- title: Web Telemetry & Analytics Engine
+  href: projects/web-telemetry-engine/index.qmd
+  is_draft: true
+  description: >
+    Collecting, cleaning, modeling, and visualizing the data behind this site... including the interactions that bring you here.
 
 # archive
 - title: ggraincloud
   href: https://github.com/bradfordjohnson/ggraincloud
-  is_featured: false
+  is_archived: true
   description: >
     Easy raincloud plots with R
