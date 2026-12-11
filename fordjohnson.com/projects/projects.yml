@@ -24,20 +24,19 @@
   href: https://viz-kit.fordjohnson.com/
   is_featured: true
   description: >
-    A growing library of D3 charts where the details are the point: clean typography,
-    smooth animation, hover tooltips, and one shared API across every chart.
+    A growing D3 chart library with one shared API, clean typography, smooth animation, and hover tooltips.
 
 - title: Pretzel Index
   href: projects/pretzel-index/index.qmd
   is_featured: true
   description: >
-    A weighted scoring framework for evaluating pretzel quality across texture, salt distribution, and price-to-value.
+    A weighted scoring framework that rates pretzels on texture, salt distribution, and value for the price.
 
 - title: golfr
   href: https://github.com/bradfordjohnson/golfr
   is_featured: true
   description: >
-    Simulating Topgolf games each day using R
+    Daily simulated Topgolf games, built in R.
 
 # TODO: build out new gallery
 - title: TidyTuesday
