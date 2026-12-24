@@ -45,16 +45,6 @@ website:
                 - text: stopsign
                   href: garden/placeholder.qmd
 
-    - id: projects
-      style: docked
-      collapse-level: 2
-      contents:
-        - section: "Projects"
-          href: index.qmd#selected-work
-          contents:
-            # - projects/tidytuesday/index.qmd
-            - projects/pretzel-index/index.qmd
-
 format:
   html:
     strip-comments: true

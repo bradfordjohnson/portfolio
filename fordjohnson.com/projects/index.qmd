@@ -1,0 +1,39 @@
+---
+title: Projects
+pagetitle: "Projects — Ford Johnson"
+title-prefix: ""
+description-meta: "Selected work and archived projects by Ford Johnson."
+open-graph:
+  title: "Projects — Ford Johnson"
+  description: "Selected work and archived projects by Ford Johnson."
+is-projects-index: true
+body-classes: editorial-page
+toc: false
+listing:
+  - id: selected-projects
+    contents: projects.yml
+    template: projects.ejs.md
+    include:
+      is_published: true
+      is_featured: true
+  - id: archive-projects
+    contents: projects.yml
+    template: projects.ejs.md
+    include:
+      is_published: true
+      is_featured: false
+---
+
+::: {.section-heading}
+## Selected
+:::
+
+::: {#selected-projects}
+:::
+
+::: {.section-heading .section-heading-spaced}
+## Archive
+:::
+
+::: {#archive-projects}
+:::
