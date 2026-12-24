@@ -56,3 +56,5 @@ format:
     anchor-sections: false
     include-in-header:
       - file: _assets/_analytics.html
+    include-after-body:
+      - file: _assets/_snowflakes.html
