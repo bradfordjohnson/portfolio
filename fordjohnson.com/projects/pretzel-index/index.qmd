@@ -1,9 +1,7 @@
 ---
 title: Pretzel Index
-description-meta: A weighted scoring framework that rates pretzels on texture, salt distribution, and value for the price.
+description: A weighted scoring framework that rates pretzels on texture, salt distribution, and value for the price.
 ---
-
-{{< meta description-meta >}}
 
 ::: {.callout-note}
 Scoring pretzels, one bite at a time! Data collection is in progress; stay tuned for the ultimate rankings.

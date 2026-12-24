@@ -3,3 +3,5 @@ page-layout: article
 format:
   html:
     toc: true
+    template-partials:
+      - /_assets/_partials/title-block.html

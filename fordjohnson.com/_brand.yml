@@ -1,0 +1,4 @@
+logo:
+  small:
+    light: "_assets/_images/logo.svg"
+    dark: "_assets/_images/logo-white.svg"

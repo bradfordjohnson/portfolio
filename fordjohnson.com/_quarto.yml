@@ -20,6 +20,7 @@ project:
 
 website:
   title: "Ford Johnson"
+  description: "Ford Johnson — Analytics Engineer. I build the models, metrics, and tools behind good decisions, starting from raw telemetry."
   site-url: "https://fordjohnson.com"
   llms-txt: true
   search: false
@@ -27,7 +28,7 @@ website:
   open-graph:
     locale: en_US
     site-name: "Ford Johnson"
-    image: "_assets/_images/logo.svg"
+    image: "/_assets/_images/logo.svg"
   
     # https://quarto.org/docs/websites/website-navigation.html#side-navigation
   sidebar:
@@ -43,16 +44,6 @@ website:
               contents:
                 - text: stopsign
                   href: garden/placeholder.qmd
-
-    - id: projects
-      style: docked
-      collapse-level: 2
-      contents:
-        - section: "Projects"
-          href: index.qmd#selected-work
-          contents:
-            # - projects/tidytuesday/index.qmd
-            - projects/pretzel-index/index.qmd
 
 format:
   html:

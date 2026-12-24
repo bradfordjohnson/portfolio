@@ -1,53 +1,41 @@
-# TODO:
-#   - build out project page
-#   - finish project
-- title: Minecraft Analytics Pipeline
-  href: projects/minecraft/index.html # does not yet exist
-  is_featured: false
-  description: >
-    A local analytics pipeline for reconstructing daily snapshots, filling historical gaps, and tracking player statistics over time.
 
 # TODO:
 #   - build out project page
 #   - finish project
 - title: Web Telemetry & Analytics Engine
-  href: projects/web-telemetry-engine/index.qmd
-  is_featured: false
+  href: /projects/web-telemetry-engine/index.qmd
+  status: draft
   description: >
     Collecting, cleaning, modeling, and visualizing the data behind this site... including the interactions that bring you here.
 
-# TODO:
-#   - build out project page
-#   - finish project
-#   - polish listing
 - title: Viz Kit
   href: https://viz-kit.fordjohnson.com/
-  is_featured: true
+  status: selected
   description: >
-    A growing D3 chart library with one shared API, clean typography, smooth animation, and hover tooltips.
+    A D3 chart library with one shared API, clean typography, and interactive tooltips.
 
 - title: Pretzel Index
-  href: projects/pretzel-index/index.qmd
-  is_featured: true
+  href: /projects/pretzel-index/index.qmd
+  status: selected
   description: >
     A weighted scoring framework that rates pretzels on texture, salt distribution, and value for the price.
 
-- title: golfr
-  href: https://github.com/bradfordjohnson/golfr
-  is_featured: true
-  description: >
-    Daily simulated Topgolf games, built in R.
-
 # TODO: build out new gallery
 - title: TidyTuesday
-  href: projects/tidytuesday/index.qmd
-  is_featured: false
+  href: /projects/tidytuesday/index.qmd
+  status: draft
   description: >
     Weekly data visualizations
 
 # archive
 - title: ggraincloud
   href: https://github.com/bradfordjohnson/ggraincloud
-  is_featured: false
+  status: archive
   description: >
-    Easy raincloud plots with R
+    An R package for creating raincloud plots with ggplot2.
+
+- title: golfr
+  href: https://github.com/bradfordjohnson/golfr
+  status: archive
+  description: >
+    Daily Topgolf game simulations and scoring, built in R.
