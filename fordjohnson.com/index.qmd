@@ -1,6 +1,10 @@
 ---
-pagetitle: "Ford Johnson"
-description-meta: "Analytics Engineer"
+pagetitle: "Ford Johnson — Analytics Engineer"
+title-prefix: ""
+description-meta: "Ford Johnson — Analytics Engineer. I build the models, metrics, and tools behind good decisions, starting from raw telemetry."
+open-graph:
+  title: "Ford Johnson — Analytics Engineer"
+  description: "Ford Johnson — Analytics Engineer. I build the models, metrics, and tools behind good decisions, starting from raw telemetry."
 page-layout: article
 listing:
   id: projects
@@ -12,10 +16,10 @@ listing:
 ---
 <!-- inspo: https://www.hamiltonulmer.com/ -->
 
-# {{< meta pagetitle >}} {#ford-johnson}
+<h1 id="ford-johnson" data-nosnippet>Ford Johnson</h1>
 
-::: {.description}
-{{< meta description-meta >}}
+::: {.description data-nosnippet=""}
+Analytics Engineer
 :::
 
 ::: {.icons}

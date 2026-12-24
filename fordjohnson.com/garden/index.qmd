@@ -2,6 +2,9 @@
 title: Digital Garden
 subtitle: >
     Ideas, experiments, and things worth exploring.
+description-meta: An evolving collection of technical explorations, observations, and working ideas from Ford Johnson.
+open-graph:
+  description: An evolving collection of technical explorations, observations, and working ideas from Ford Johnson.
 listing:
   - id: guide-links
     template: ../_assets/_links.ejs
