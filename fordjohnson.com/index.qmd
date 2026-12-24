@@ -13,8 +13,7 @@ listing:
   template: projects/projects.ejs.md
   max-items: 3
   include:
-    is_published: true
-    is_featured: true
+    status: selected
 ---
 <!-- inspo: https://www.hamiltonulmer.com/ -->
 

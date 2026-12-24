@@ -14,14 +14,12 @@ listing:
     contents: projects.yml
     template: projects.ejs.md
     include:
-      is_published: true
-      is_featured: true
+      status: selected
   - id: archive-projects
     contents: projects.yml
     template: projects.ejs.md
     include:
-      is_published: true
-      is_featured: false
+      status: archive
 ---
 
 ::: {.section-heading}
