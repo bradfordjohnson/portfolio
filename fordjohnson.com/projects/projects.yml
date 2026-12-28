@@ -20,6 +20,12 @@
   description: >
     A weighted scoring framework that rates pretzels on texture, salt distribution, and value for the price.
 
+- title: Unwrapped
+  href: /projects/unwrapped/index.qmd
+  status: selected
+  description: >
+    Rebuilding and extending Spotify Wrapped from 10+ years of raw listening history using DuckDB, dbt, and Observable Plot.
+
 # TODO: build out new gallery
 - title: TidyTuesday
   href: /projects/tidytuesday/index.qmd
