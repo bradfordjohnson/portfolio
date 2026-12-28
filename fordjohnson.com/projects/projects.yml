@@ -8,6 +8,12 @@
   description: >
     Collecting, cleaning, modeling, and visualizing the data behind this site... including the interactions that bring you here.
 
+- title: Unwrapped
+  href: /projects/unwrapped/index.qmd
+  status: selected
+  description: >
+    Rebuilding and extending Spotify Wrapped from 10 years of streaming history in DuckDB and dbt.
+
 - title: Viz Kit
   href: https://viz-kit.fordjohnson.com/
   status: selected

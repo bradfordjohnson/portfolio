@@ -15,3 +15,4 @@ node_modules/
 
 # env & local overrides
 *.local
+.env.local

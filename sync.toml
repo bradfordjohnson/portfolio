@@ -1,0 +1,28 @@
+# File Sync Configuration
+#
+# Purpose:
+#   Use scripts/sync.py to copy remote files into this repository.
+#   The script writes a local file only when the remote file changes.
+#
+# Run:
+#   python3 scripts/sync.py --dry-run    # Check for remote changes
+#   python3 scripts/sync.py              # Pull remote files
+#
+# Private Repositories:
+#   1. Create a fine-grained GitHub personal access token.
+#   2. Select only the target private repositories.
+#   3. Set the Contents permission to Read-only.
+#   4. Add GITHUB_TOKEN=github_pat_... to .env.local (gitignored).
+#
+# Add a File:
+#   Add a [[files]] entry below with source and dest.
+#   Both github.com/.../blob/... and raw.githubusercontent.com URLs work.
+#   Set enabled = false to skip an entry.
+
+[[files]]
+source = "https://github.com/bradfordjohnson/unwrapped/blob/master/viz/unwrapped.qmd"
+dest = "fordjohnson.com/projects/unwrapped/index.qmd"
+
+[[files]]
+source = "https://github.com/bradfordjohnson/unwrapped/blob/master/viz/daily_metrics_comparison.csv"
+dest = "fordjohnson.com/projects/unwrapped/daily_metrics_comparison.csv"
