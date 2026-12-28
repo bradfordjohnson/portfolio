@@ -1,6 +1,6 @@
 ---
 title: Unwrapped
-description: Rebuilding and extending Spotify Wrapped from raw listening history.
+description: Rebuilding and extending Spotify Wrapped from 10 years of streaming history in DuckDB and dbt.
 execute:
   echo: false
 ---
@@ -243,8 +243,25 @@ execute:
     .unwrapped-card {
       padding: 1.15rem 1.1rem 1rem;
     }
+    .kpi-value-line {
+      row-gap: 0.4rem;
+      column-gap: 0.45rem;
+      align-items: center;
+    }
     .unwrapped-kpi-primary {
       font-size: 2.35rem;
+    }
+    .unwrapped-kpi-unit {
+      font-size: 0.92rem;
+    }
+    .unwrapped-kpi-label {
+      margin-top: 0.4rem;
+    }
+    .unwrapped-kpi-sub {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+      margin-top: 0.5rem;
     }
   }
 </style>
@@ -296,11 +313,11 @@ focusYear = activeYear
 calYear = activeCalYear
 ```
 
-Spotify Wrapped cuts off in mid-November and skips the rest of the year. I modeled 10+ years of my raw streaming history in DuckDB and dbt to recreate Wrapped and see what it leaves out. View the pipeline and SQL models on <a href="https://github.com/bradfordjohnson/unwrapped" target="_blank" rel="noopener" data-ui-section="unwrapped_intro" data-element-type="external_link" data-element-text="GitHub Repository">GitHub</a>.
+Spotify Wrapped cuts off in mid-November. This project rebuilds it from raw telemetry and tracks what happens through December. Source code on <a href="https://github.com/bradfordjohnson/unwrapped" target="_blank" rel="noopener" data-ui-section="unwrapped_intro" data-element-type="external_link" data-element-text="GitHub Repository">GitHub</a>.
 
-## Cumulative Listening
+## Beyond the Cutoff
 
-Cumulative minutes listened across the Spotify Wrapped window (Jan 1 – Nov 15) and through the end of the year.
+How each year paces through the Nov 15 cutoff and into December.
 
 ```{ojs}
 // Chart 1 year pill selector (synced with Charts 2 & 3)
@@ -327,7 +344,6 @@ html`<div class="year-pills">
 {
   const isAll = focusYear === "All";
   const latestYear = years[0];
-  const highlightYear = years.includes(calYear) && calYear !== 2016 ? calYear : latestYear;
   const earliestYear = years[years.length - 1];
 
   if (isAll) {
@@ -441,13 +457,8 @@ html`<div class="year-pills">
           fontSize: isNarrow ? 11.5 : 13
         }),
         Plot.text([{ x: cutoffDate, text: "Nov 15" }], {
-          x: "x", y: 0, dx: isNarrow ? -4 : 0, dy: 22, text: "text",
-          fill: "currentColor", textAnchor: isNarrow ? "end" : "middle", fontWeight: "600",
-          fontSize: isNarrow ? 11.5 : 13
-        }),
-        Plot.text([{ x: dec31, text: "Dec 31" }], {
-          x: "x", y: 0, dx: isNarrow ? 4 : 0, dy: 22, text: "text",
-          fill: "var(--uw-muted)", textAnchor: isNarrow ? "start" : "end", fontWeight: "400",
+          x: "x", y: 0, dy: 22, text: "text",
+          fill: "currentColor", textAnchor: "middle", fontWeight: "600",
           fontSize: isNarrow ? 11.5 : 13
         }),
         Plot.tip(
@@ -636,13 +647,8 @@ html`<div class="year-pills">
         fontSize: isNarrow ? 11.5 : 13
       }),
       Plot.text([{ x: cutoffDate, text: "Nov 15" }], {
-        x: "x", y: 0, dx: isNarrow ? -4 : 0, dy: 22, text: "text",
-        fill: "currentColor", textAnchor: isNarrow ? "end" : "middle", fontWeight: "600",
-        fontSize: isNarrow ? 11.5 : 13
-      }),
-      Plot.text([{ x: dec31, text: "Dec 31" }], {
-        x: "x", y: 0, dx: isNarrow ? 4 : 0, dy: 22, text: "text",
-        fill: "var(--uw-muted)", textAnchor: isNarrow ? "start" : "end", fontWeight: "400",
+        x: "x", y: 0, dy: 22, text: "text",
+        fill: "currentColor", textAnchor: "middle", fontWeight: "600",
         fontSize: isNarrow ? 11.5 : 13
       }),
       Plot.tip(
@@ -673,7 +679,7 @@ html`<div class="year-pills">
         <div class="unwrapped-kpi-block">
           <div class="kpi-value-line">
             <span class="unwrapped-kpi-primary">${fmtInt(wrappedMins)}</span>
-            <span class="unwrapped-kpi-unit">minutes</span>
+            <span class="unwrapped-kpi-unit">${wrappedMins === 1 ? "minute" : "minutes"}</span>
             ${wrappedYoY}
           </div>
           <div class="unwrapped-kpi-label">Jan 1 – Nov 15</div>
@@ -716,7 +722,7 @@ html`<div class="year-pills">
 
 ## Daily Listening
 
-Daily minutes listened across the calendar year.
+Streaks, quiet stretches, and peak days across the calendar.
 
 ```{ojs}
 // Chart 2 year pill selector (synced with Chart 1)
@@ -776,17 +782,20 @@ html`<div class="year-pills">
     ? Math.floor(activeDays.reduce((s, d) => s + d.mins, 0) / activeDays.length)
     : 0;
 
-  // Month label positions (first week of each month present in data)
+  // Month label positions (skip a partial starting month if the next month begins within 2 weeks)
   const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const monthLabels = [];
+  const rawMonthLabels = [];
   const seenMonths = new Set();
   for (const d of calDays) {
     const m = d.dt.getUTCMonth();
     if (!seenMonths.has(m)) {
       seenMonths.add(m);
-      monthLabels.push({ week: d.week, label: monthNames[m] });
+      rawMonthLabels.push({ week: d.week, label: monthNames[m] });
     }
   }
+  const monthLabels = rawMonthLabels.filter((m, i, arr) =>
+    i === arr.length - 1 || arr[i + 1].week - m.week >= 2
+  );
 
   const bucketColors = [
     "var(--uw-cal-0)",
@@ -865,11 +874,10 @@ html`<div class="year-pills">
         <div class="cal-scroll">${chart}</div>
 
         <div class="unwrapped-footer">
-          <div class="legend-row" style="justify-content: space-between; align-items: center;">
-            <span>0 · 1–59 · 60–119 · 120–239 · 240+ min</span>
+          <div class="legend-row" style="justify-content: flex-end; align-items: center;">
             <span class="cal-legend">
               <span>Less</span>
-              ${bucketColors.map(c => html`<span class="cal-swatch" style="background: ${c};"></span>`)}
+              ${bucketColors.map((c, i) => html`<span class="cal-swatch" style="background: ${c};" title="${["0 min", "1–59 min", "60–119 min", "120–239 min", "240+ min"][i]}"></span>`)}
               <span>More</span>
             </span>
           </div>
@@ -882,7 +890,7 @@ html`<div class="year-pills">
 
 ## Discovery vs. Replay
 
-Total minutes listened compared against unique tracks played each year.
+Volume against variety: whether a year leaned toward new tracks or heavy rotation.
 
 ```{ojs}
 // Chart 3 year pill selector (synced with Charts 1 & 2; excludes partial 2016)
@@ -937,8 +945,6 @@ html`<div class="year-pills">
   const avgRate = (totalTracksAll / totalMinsAll) * 1000; // avg distinct tracks per 1,000 min
 
   const latest = yearly.find(d => d.year === highlightYear) ?? yearly[0];
-  const maxTracksYear = yearly.reduce((a, b) => (b.tracks > a.tracks ? b : a));
-  const mostReplayYear = yearly.reduce((a, b) => (b.tracksPer1k < a.tracksPer1k ? b : a));
 
   const xMax = Math.max(...yearly.map(d => d.mins)) * 1.12;
   const yMax = Math.max(...yearly.map(d => d.tracks)) * 1.15;
