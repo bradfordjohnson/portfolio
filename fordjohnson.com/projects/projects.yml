@@ -1,7 +1,3 @@
-
-# TODO:
-#   - build out project page
-#   - finish project
 - title: Web Telemetry & Analytics Engine
   href: /projects/web-telemetry-engine/index.qmd
   status: draft
@@ -20,20 +16,18 @@
   description: >
     A D3 chart library with one shared API, clean typography, and interactive tooltips.
 
+- title: TidyTuesday
+  href: /projects/tidytuesday/index.qmd
+  status: selected
+  description: >
+    Weekly visualizations in R and ggplot2 exploring public datasets.
+
 - title: Pretzel Index
   href: /projects/pretzel-index/index.qmd
-  status: selected
+  status: archive
   description: >
     A weighted scoring framework that rates pretzels on texture, salt distribution, and value for the price.
 
-# TODO: build out new gallery
-- title: TidyTuesday
-  href: /projects/tidytuesday/index.qmd
-  status: draft
-  description: >
-    Weekly data visualizations
-
-# archive
 - title: ggraincloud
   href: https://github.com/bradfordjohnson/ggraincloud
   status: archive

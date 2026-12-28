@@ -9,4 +9,5 @@ project:
     - projects/index.qmd
     - projects/unwrapped/index.qmd
     - projects/pretzel-index/index.qmd
+    - projects/tidytuesday/index.qmd
     - 404.qmd

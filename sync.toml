@@ -26,3 +26,7 @@ dest = "fordjohnson.com/projects/unwrapped/index.qmd"
 [[files]]
 source = "https://github.com/bradfordjohnson/unwrapped/blob/master/viz/daily_metrics_comparison.csv"
 dest = "fordjohnson.com/projects/unwrapped/daily_metrics_comparison.csv"
+
+[[files]]
+source = "https://github.com/bradfordjohnson/tidytuesday/blob/main/tidytuesday.qmd"
+dest = "fordjohnson.com/projects/tidytuesday/index.qmd"
