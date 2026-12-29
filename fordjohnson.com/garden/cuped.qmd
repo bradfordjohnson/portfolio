@@ -1,7 +1,12 @@
 ---
 title: CUPED
+pagetitle: "CUPED — Ford Johnson"
+title-prefix: ""
 subtitle: Variance reduction with pre-experiment data.
-description: Interactive explainer on how CUPED uses pre-experiment data to reduce variance, increase power, and shorten A/B tests.
+description-meta: Interactive explainer on how CUPED uses pre-experiment data to reduce variance, increase power, and shorten A/B tests.
+open-graph:
+  title: "CUPED — Ford Johnson"
+  description: Interactive explainer on how CUPED uses pre-experiment data to reduce variance, increase power, and shorten A/B tests.
 page-layout: full
 toc: false
 execute:
@@ -991,7 +996,12 @@ User-to-user variance adds noise to A/B tests. **CUPED** (Controlled-experiment 
 
 CUPED adjusts the experiment metric $Y$ using a pre-experiment covariate $X$ (usually the same metric measured 1–4 weeks before assignment):
 
-$$Y_{\text{cuped}} = Y - \theta (X - \bar{X}), \qquad \theta = \frac{\text{Cov}(Y, X)}{\text{Var}(X)}$$
+$$
+\begin{aligned}
+Y_{\text{cuped}} &= Y - \theta (X - \bar{X}) \\[4pt]
+\theta &= \frac{\text{Cov}(Y, X)}{\text{Var}(X)}
+\end{aligned}
+$$
 
 Randomization keeps the expected pre-experiment mean $\bar{X}$ equal across Control and Treatment. Subtracting $\theta(X - \bar{X})$ leaves the treatment effect unbiased and removes variance explained by $X$. Residual variance decreases by $r^2$, which matches multiplying sample size by $\frac{1}{1 - r^2}$.
 

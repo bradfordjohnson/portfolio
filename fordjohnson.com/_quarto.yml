@@ -37,17 +37,20 @@ website:
       style: docked
       collapse-level: 2
       contents:
+        - text: "← Ford Johnson"
+          href: /
+        - text: "Projects"
+          href: /projects/
+        - text: "---"
         - section: "Digital Garden"
           href: garden/index.qmd
           contents:
-            - section: "Experimentation"
-              contents:
-                - text: "CUPED"
-                  href: garden/cuped.qmd
-            - section: "Engineering"
-              contents:
-                - text: "Site Architecture"
-                  href: garden/site-architecture.qmd
+            - text: "CUPED"
+              href: garden/cuped.qmd
+            - text: "Matchmaking in Rocket League"
+              href: garden/rocket-league-mmr.qmd
+            - text: "Site Architecture"
+              href: garden/site-architecture.qmd
 
 format:
   html:

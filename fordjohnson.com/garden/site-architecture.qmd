@@ -1,7 +1,12 @@
 ---
 title: Site Architecture
+pagetitle: "Site Architecture — Ford Johnson"
+title-prefix: ""
 subtitle: How this static portfolio syncs, builds, and runs.
-description: Technical overview of how fordjohnson.com syncs external project repos, gates features with Quarto profiles, and runs client-side interactive visuals.
+description-meta: Technical overview of how fordjohnson.com syncs external project repos, gates features with Quarto profiles, and runs client-side interactive visuals.
+open-graph:
+  title: "Site Architecture — Ford Johnson"
+  description: Technical overview of how fordjohnson.com syncs external project repos, gates features with Quarto profiles, and runs client-side interactive visuals.
 page-layout: full
 toc: false
 ---
@@ -100,6 +105,37 @@ toc: false
     color: var(--arch-muted);
   }
 
+  @media (max-width: 640px) {
+    .arch-table thead {
+      display: none;
+    }
+    .arch-table,
+    .arch-table tbody,
+    .arch-table tr,
+    .arch-table td {
+      display: block;
+      width: 100%;
+    }
+    .arch-table tr {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--arch-border);
+    }
+    .arch-table td {
+      border-bottom: none;
+      padding: 0.16rem 0;
+      overflow-wrap: anywhere;
+    }
+    .arch-table td:first-child {
+      font-size: 0.96rem;
+      margin-bottom: 0.1rem;
+    }
+    .arch-table td:nth-child(2) {
+      font-size: 0.86rem;
+      color: var(--arch-muted);
+      margin-bottom: 0.22rem;
+    }
+  }
+
   @media (max-width: 560px) {
     .arch-card {
       padding: 1rem 1rem 0.9rem;
@@ -168,7 +204,7 @@ toc: false
       <rect x="438" y="132" width="184" height="76" rx="9" fill="var(--arch-orange-bg)" stroke="var(--arch-orange-border)" stroke-width="1.35" stroke-dasharray="4,3" />
       <text x="452" y="155" font-size="13" font-weight="700" fill="var(--arch-orange)">feat (preview)</text>
       <text x="452" y="174" font-size="11" fill="currentColor">_quarto-feat.yml</text>
-      <text x="452" y="191" font-size="11" fill="var(--arch-muted)">enable_digital_garden: true</text>
+      <text x="452" y="191" font-size="11" fill="var(--arch-muted)">WIP flags &amp; draft pages</text>
 
       <!-- Connectors 3 -> 4 -->
       <path d="M 622 80 C 646 80, 646 84, 668 84" fill="none" stroke="var(--arch-blue)" stroke-width="1.5" marker-end="url(#arch-arrow-blue)" />
@@ -195,7 +231,7 @@ toc: false
 |---|---|---|
 | **Generator** | Quarto (`_quarto.yml`), `flatly.scss` / `darkly.scss`, custom `.ejs` listings, `llms-txt: true` | Editorial typography and automatic light/dark themes without a JavaScript framework. |
 | **Multi-Repo Sync** | `sync.toml` + `scripts/sync.py` (Python stdlib) | Projects stay in standalone repos; sync pulls only files whose SHA-256 hash changed. |
-| **Feature Gating** | `_quarto-prod.yml` vs. `_quarto-feat.yml` | Production renders an explicit allowlist; `feat` enables `enable_digital_garden` for local previews. |
+| **Feature Gating** | `_quarto-prod.yml` vs. `_quarto-feat.yml` | Production renders an explicit allowlist; `feat` toggles WIP feature flags and draft pages locally. |
 | **Interactivity** | Quarto `{ojs}` runtime + D3 | Runs pre-aggregated CSV charts (`unwrapped`) and live simulations (`cuped`) in the browser at \$0 backend cost. |
 
 : {.arch-table}
@@ -206,7 +242,7 @@ Projects like `unwrapped` and `tidytuesday` live in their own repositories with 
 
 ## Profile-Gated Releases
 
-`_quarto.yml` sets `profile.default: prod`. `_quarto-prod.yml` defines an explicit `project.render` list (`index.qmd`, `projects/...`, `404.qmd`), so draft sections never ship by accident. Running `quarto preview --profile feat` activates `_quarto-feat.yml`, sets `flags.enable_digital_garden: true`, and renders the Digital Garden alongside production pages.
+`_quarto.yml` sets `profile.default: prod`. `_quarto-prod.yml` defines an explicit `project.render` list (`index.qmd`, `projects/...`, `garden/...`, `404.qmd`), so draft sections never ship by accident. Running `quarto preview --profile feat` activates `_quarto-feat.yml`, enabling work-in-progress feature flags and rendering draft pages alongside production content.
 
 ## Small Craft Details
 

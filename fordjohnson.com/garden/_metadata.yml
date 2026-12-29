@@ -5,6 +5,14 @@ format:
     include-in-header:
       - text: |
           <style>
+            #quarto-document-content {
+              max-width: 960px;
+            }
+            #quarto-document-content > p,
+            #quarto-document-content section > p,
+            #quarto-document-content section > ul {
+              max-width: 68ch;
+            }
             #quarto-document-content h1.title {
               font-size: clamp(1.9rem, 3vw, 2.25rem);
               font-weight: 700;
@@ -26,6 +34,23 @@ format:
               margin-bottom: 0.6rem;
               padding-bottom: 0.25rem;
               border-bottom: 1px solid var(--bs-border-color, #e5e9ed);
+            }
+            #quarto-document-content span.math.display,
+            #quarto-document-content mjx-container[display="true"] {
+              display: block;
+              max-width: 100%;
+              overflow-x: auto;
+              overflow-y: hidden;
+              -webkit-overflow-scrolling: touch;
+              padding: 0.15rem 0;
+            }
+            @media (max-width: 991.98px) {
+              .quarto-color-scheme-toggle.top-right {
+                position: fixed;
+                top: 0.72rem;
+                right: 0.9rem;
+                z-index: 1040;
+              }
             }
           </style>
     include-after-body:
