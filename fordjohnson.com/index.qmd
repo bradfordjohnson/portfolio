@@ -6,6 +6,7 @@ open-graph:
   title: "Ford Johnson — Analytics Engineer"
   description: "Ford Johnson — Analytics Engineer. I build the models, metrics, and tools behind good decisions, starting from raw telemetry."
 page-layout: article
+sidebar: false
 body-classes: editorial-page
 listing:
   id: projects
@@ -50,8 +51,8 @@ I build the models, metrics, and tools behind good decisions, starting from raw 
 ## Digital garden
 :::
 
-An evolving collection of technical explorations, observations, and working ideas.
-[Explore the garden](garden/index.qmd).
+A living knowledge base of concepts, simulations, and notes I refine over time.
+[Explore the garden →](garden/index.qmd)
 
 ::::
 :::::

@@ -1,7 +1,0 @@
----
-title: placeholder doc
----
-
-temp testing
-
-stopsign?

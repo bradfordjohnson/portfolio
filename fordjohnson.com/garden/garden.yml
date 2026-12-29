@@ -1,5 +1,17 @@
-- title: placeholder
-  subtitle: placeholder
-  links:
-    - text: placeholder
-      href: placeholder.qmd
+- title: CUPED
+  href: cuped.qmd
+  category: Experimentation
+  description: >
+    Reducing A/B test variance and runtime using pre-experiment data.
+
+- title: Matchmaking in Rocket League
+  href: rocket-league-mmr.qmd
+  category: Modeling
+  description: >
+    Bayesian skill ratings (μ, σ) and power-mean party MMR weighting.
+
+- title: Site Architecture
+  href: site-architecture.qmd
+  category: Engineering
+  description: >
+    How this Quarto portfolio syncs repos, gates features, and runs D3.
