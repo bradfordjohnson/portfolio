@@ -1,5 +1,5 @@
-- title: placeholder
-  subtitle: placeholder
+- title: Experimentation
+  subtitle: Causal inference and test design.
   links:
-    - text: placeholder
-      href: placeholder.qmd
+    - text: CUPED
+      href: cuped.qmd

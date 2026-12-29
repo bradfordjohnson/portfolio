@@ -40,10 +40,10 @@ website:
         - section: "Digital Garden"
           href: garden/index.qmd
           contents:
-            - section: "section"
+            - section: "Experimentation"
               contents:
-                - text: stopsign
-                  href: garden/placeholder.qmd
+                - text: "CUPED"
+                  href: garden/cuped.qmd
 
 format:
   html:

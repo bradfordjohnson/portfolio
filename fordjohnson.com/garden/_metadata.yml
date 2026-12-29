@@ -1,4 +1,16 @@
-page-layout: article
+page-layout: full
 format:
   html:
     toc: true
+    include-after-body:
+      - text: |
+          <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            const toggle = document.querySelector(".sidebar-tools-main .quarto-color-scheme-toggle");
+            if (toggle) {
+              toggle.classList.remove("quarto-navigation-tool", "px-1");
+              toggle.classList.add("top-right");
+              document.body.appendChild(toggle);
+            }
+          });
+          </script>
