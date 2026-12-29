@@ -313,7 +313,7 @@ focusYear = activeYear
 calYear = activeCalYear
 ```
 
-Spotify Wrapped cuts off in mid-November. This project rebuilds it from raw telemetry and tracks what happens through December. Source code on <a href="https://github.com/bradfordjohnson/unwrapped" target="_blank" rel="noopener" data-ui-section="unwrapped_intro" data-element-type="external_link" data-element-text="GitHub Repository">GitHub</a>.
+Spotify Wrapped cuts off in mid-November. This project rebuilds it from raw telemetry and tracks what happens through December. Jump to <a href="#under-the-hood" data-ui-section="unwrapped_intro" data-element-type="anchor_link" data-element-text="how it's built">how it's built</a> or view the source on <a href="https://github.com/bradfordjohnson/unwrapped" target="_blank" rel="noopener" data-ui-section="unwrapped_intro" data-element-type="external_link" data-element-text="GitHub Repository">GitHub</a>.
 
 ## Beyond the Cutoff
 
@@ -1088,3 +1088,79 @@ html`<div class="year-pills">
   `;
 }
 ```
+
+## Under the Hood
+
+DuckDB reads 34 raw Spotify JSON exports (2016 to 2026) directly from disk using `READ_JSON_AUTO`. From there, dbt cleans and models the data across four layers, exporting a single daily CSV that powers the charts above.
+
+```{=html}
+<div class="unwrapped-widget">
+  <div class="unwrapped-card" style="padding: 1.25rem 1.25rem;">
+    <div class="cal-scroll" style="padding-bottom: 0;">
+      <svg viewBox="0 0 740 168" role="img" aria-label="dbt and DuckDB pipeline lineage diagram" style="width: 100%; max-width: 740px; min-width: 600px; height: auto; display: block; margin: 0 auto; font-family: inherit;">
+        <defs>
+          <marker id="uw-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1 L 5 3 L 1 5" fill="none" stroke="var(--uw-muted)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </marker>
+        </defs>
+
+        <!-- Connectors -->
+        <g fill="none" stroke="var(--uw-muted)" stroke-width="1.35" opacity="0.7" stroke-linecap="round">
+          <path d="M 104 84 H 138" marker-end="url(#uw-arrow)" />
+          <path d="M 228 84 H 262" marker-end="url(#uw-arrow)" />
+          <path d="M 396 32 H 442" marker-end="url(#uw-arrow)" />
+          <path d="M 396 84 H 414 Q 420 84 420 78 V 48 Q 420 42 426 42 H 442" marker-end="url(#uw-arrow)" />
+          <path d="M 396 84 H 414 Q 420 84 420 90 V 130 Q 420 136 426 136 H 442" marker-end="url(#uw-arrow)" />
+          <path d="M 396 84 H 584 Q 590 84 590 78 V 48 Q 590 42 596 42 H 610" marker-end="url(#uw-arrow)" />
+          <path d="M 396 84 H 584 Q 590 84 590 90 V 120 Q 590 126 596 126 H 610" marker-end="url(#uw-arrow)" />
+          <path d="M 568 32 H 610" marker-end="url(#uw-arrow)" />
+          <path d="M 568 136 H 610" marker-end="url(#uw-arrow)" />
+        </g>
+
+        <!-- Source pills -->
+        <g>
+          <rect x="8" y="66" width="96" height="36" rx="18" fill="var(--uw-surface)" stroke="var(--uw-muted)" stroke-width="1.25" stroke-dasharray="3 3" />
+          <text x="56" y="88" text-anchor="middle" fill="var(--uw-muted)" font-size="12" font-weight="500">Raw JSON</text>
+
+          <rect x="264" y="14" width="132" height="36" rx="18" fill="var(--uw-surface)" stroke="var(--uw-muted)" stroke-width="1.25" stroke-dasharray="3 3" />
+          <text x="330" y="36" text-anchor="middle" fill="var(--uw-muted)" font-size="12" font-weight="500">Local Salt</text>
+        </g>
+
+        <!-- Staging & intermediate models -->
+        <g>
+          <rect x="140" y="66" width="88" height="36" rx="8" fill="var(--uw-surface)" stroke="var(--uw-border)" stroke-width="1.25" />
+          <text x="184" y="88" text-anchor="middle" fill="currentColor" font-size="12" font-weight="500">Staging</text>
+
+          <rect x="264" y="66" width="132" height="36" rx="8" fill="var(--uw-surface)" stroke="var(--uw-border)" stroke-width="1.25" />
+          <text x="330" y="88" text-anchor="middle" fill="currentColor" font-size="12" font-weight="500">Unified Streams</text>
+
+          <rect x="444" y="14" width="124" height="36" rx="8" fill="var(--uw-surface)" stroke="var(--uw-border)" stroke-width="1.25" />
+          <text x="506" y="36" text-anchor="middle" fill="currentColor" font-size="12" font-weight="500">Hash Mappings</text>
+
+          <rect x="444" y="118" width="124" height="36" rx="8" fill="var(--uw-surface)" stroke="var(--uw-border)" stroke-width="1.25" />
+          <text x="506" y="140" text-anchor="middle" fill="currentColor" font-size="12" font-weight="500">Date Spine</text>
+        </g>
+
+        <!-- Final outputs -->
+        <g>
+          <rect x="612" y="14" width="120" height="36" rx="8" fill="var(--uw-surface)" stroke="var(--uw-accent)" stroke-width="1.75" />
+          <text x="672" y="36" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Streams Mart</text>
+
+          <rect x="612" y="118" width="120" height="36" rx="8" fill="var(--uw-surface)" stroke="var(--uw-accent)" stroke-width="1.75" />
+          <text x="672" y="140" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Daily Metrics</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+```
+
+| Pattern | Implementation |
+| :--- | :--- |
+| **Schema drift** | [Audio](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/staging/stg_audio_streams.sql) and [video](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/staging/stg_video_streams.sql) staging views use `union_by_name = true` and `* REPLACE` to cast 11 nullable media fields to `VARCHAR`; [streams.sql](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/marts/streams.sql) drops raw columns with `* EXCLUDE`. |
+| **Local anonymization** | [obscure_uuid](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/macros/obscure_uuid.sql) hashes IPs and media into deterministic salted SHA-256 UUIDs; [media mappings](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/intermediate/int_media_mappings.sql) adds `NULLIF` guards against empty-string album collisions. |
+| **Running distinct tracks** | [daily_metrics_comparison.sql](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/analysis/daily_metrics_comparison.sql) replaces windowed `COUNT(DISTINCT)` with `FirstPlaysPerYear` and a running `SUM` of daily new tracks over a zero-filled [date spine](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/intermediate/int_dates.sql). |
+| **Sparse joins & leap days** | Sparse media URIs join via `IS NOT DISTINCT FROM`. On Feb 29, prior-year daily metrics are `NULL` while YTD carries forward from Feb 28. |
+| **Data quality** | dbt `data_tests` across [staging](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/staging/schema.yml), [intermediate](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/intermediate/schema.yml), and [mart](https://github.com/bradfordjohnson/unwrapped/blob/master/dbt/models/marts/schema.yml) schemas enforce `not_null` timestamps and durations, `accepted_values` on `stream_type` and `content_type`, and `unique` mapping keys. |
+
+Browse the full [dbt project on GitHub](https://github.com/bradfordjohnson/unwrapped/tree/master/dbt).
