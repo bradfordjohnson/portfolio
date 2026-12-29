@@ -3,3 +3,9 @@
   links:
     - text: CUPED
       href: cuped.qmd
+
+- title: Engineering
+  subtitle: Systems, tooling, and site internals.
+  links:
+    - text: Site Architecture
+      href: site-architecture.qmd

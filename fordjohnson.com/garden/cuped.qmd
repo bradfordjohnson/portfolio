@@ -50,31 +50,6 @@ execute:
     --cuped-pill-active-fg: #111827;
   }
 
-  #quarto-document-content h1.title {
-    font-size: clamp(1.9rem, 3vw, 2.25rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    margin-bottom: 0.35rem;
-  }
-
-  #quarto-document-content .subtitle {
-    font-size: 1rem;
-    color: var(--cuped-muted);
-    margin-top: 0;
-  }
-
-  #quarto-document-content h2 {
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-    margin-top: 1.85rem;
-    margin-bottom: 0.6rem;
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid var(--cuped-border);
-  }
-
   .cuped-widget {
     font-family: inherit;
     color: var(--bs-body-color, #1e242b);

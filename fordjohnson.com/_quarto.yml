@@ -44,6 +44,10 @@ website:
               contents:
                 - text: "CUPED"
                   href: garden/cuped.qmd
+            - section: "Engineering"
+              contents:
+                - text: "Site Architecture"
+                  href: garden/site-architecture.qmd
 
 format:
   html:
