@@ -1089,7 +1089,7 @@ html`<div class="year-pills">
 }
 ```
 
-## Under the Hood
+## Under the Hood {data-ui-section="unwrapped_under_the_hood"}
 
 DuckDB reads 34 raw Spotify JSON exports (2016 to 2026) directly from disk using `READ_JSON_AUTO`. From there, dbt cleans and models the data across four layers, exporting a single daily CSV that powers the charts above.
 

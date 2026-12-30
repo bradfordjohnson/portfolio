@@ -13,7 +13,7 @@ My wife and I love trying new spots and always order a hot pretzel to compare ag
 
 ## The Pretzel Index (PI)
 
-::: {.panel-tabset}
+::: {.panel-tabset data-ui-section="pretzel_index_tabs"}
 
 ## Metric Breakdown
 
@@ -60,7 +60,7 @@ $$\text{DAS} = 10 \times \frac{\sum (\lambda_i \times \text{PI}_i)}{\sum \lambda
 
 ## Current Standings
 
-::: {.panel-tabset}
+::: {.panel-tabset data-ui-section="pretzel_index_tabs"}
 
 ## Current Standings
 
