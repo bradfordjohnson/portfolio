@@ -25,8 +25,8 @@ Analytics Engineer
 :::
 
 ::: {.icons}
-[{{< fa brands github size=xl >}}](https://github.com/bradfordjohnson){.hero-icons}
-[{{< fa brands linkedin size=xl >}}](https://www.linkedin.com/in/bradford-ford-johnson/){.hero-icons}
+[{{< fa brands github size=xl >}}](https://github.com/bradfordjohnson){.hero-icons data-ui-section="hero_social"}
+[{{< fa brands linkedin size=xl >}}](https://www.linkedin.com/in/bradford-ford-johnson/){.hero-icons data-ui-section="hero_social"}
 :::
 
 ::: {.intro}
@@ -42,7 +42,7 @@ I build the models, metrics, and tools behind good decisions, starting from raw 
 :::
 
 ::: {.archive-link}
-[View all projects →](projects/index.qmd)
+[View all projects →](projects/index.qmd){data-ui-section="selected_work"}
 :::
 
 ::::: {.content-hidden unless-meta="flags.enable_digital_garden"}
@@ -52,7 +52,7 @@ I build the models, metrics, and tools behind good decisions, starting from raw 
 :::
 
 A living knowledge base of concepts, simulations, and notes I refine over time.
-[Explore the garden →](garden/index.qmd)
+[Explore the garden →](garden/index.qmd){data-ui-section="home_digital_garden"}
 
 ::::
 :::::

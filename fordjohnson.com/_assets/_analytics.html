@@ -7,12 +7,38 @@
 
 <script>
 (function () {
+  var SECTION_FALLBACKS = [
+    ['.quarto-color-scheme-toggle', 'theme_toggle'],
+    ['nav.quarto-page-breadcrumbs, nav.site-breadcrumb', 'site_breadcrumb'],
+    ['#quarto-sidebar', 'sidebar_nav'],
+    ['#TOC, #quarto-margin-sidebar', 'page_toc'],
+    ['header#quarto-header .quarto-secondary-nav', 'mobile_header'],
+    ['.panel-tabset', 'panel_tabset'],
+    ['button.code-copy-button', 'code_block']
+  ];
+
+  function inferUiSection(el) {
+    var sectionEl = el.closest('[data-ui-section]');
+    if (sectionEl) return sectionEl.getAttribute('data-ui-section');
+
+    for (var i = 0; i < SECTION_FALLBACKS.length; i++) {
+      if (el.closest(SECTION_FALLBACKS[i][0])) return SECTION_FALLBACKS[i][1];
+    }
+
+    return undefined;
+  }
+
   document.addEventListener('click', function (event) {
     var target = event.target.closest(
       'a, button, [role="button"], [data-track-click]'
     );
 
     if (!target || target.getAttribute('data-track-click') === 'false') return;
+
+    if (target.matches('a.lightbox') && !target.hasAttribute('data-ui-section')) {
+      var trackedImg = target.querySelector('img[data-ui-section]');
+      if (trackedImg) target = trackedImg;
+    }
 
     var childAria = target.querySelector('[aria-label]');
     var childAlt = target.querySelector('[alt]');
@@ -24,15 +50,16 @@
       (childAlt && childAlt.getAttribute('alt')) ||
       target.innerText ||
       target.textContent ||
+      target.getAttribute('title') ||
       target.getAttribute('alt') ||
-      ''
+      (target.classList.contains('sidebar-logo-link') ? 'Site Logo' : '')
     ).trim();
 
     var isLink = target.tagName === 'A' || target.hasAttribute('href');
     var isButton = target.tagName === 'BUTTON' || target.getAttribute('role') === 'button';
 
     var clickData = {
-      ui_section: target.getAttribute('data-ui-section') || undefined,
+      ui_section: inferUiSection(target),
       element_type: target.getAttribute('data-element-type') ||
         (isLink ? 'link' : isButton ? 'button' : target.tagName.toLowerCase()),
       target_url: target.getAttribute('data-target-url') ||
